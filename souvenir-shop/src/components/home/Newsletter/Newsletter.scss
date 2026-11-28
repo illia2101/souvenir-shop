@@ -1,0 +1,97 @@
+@use "../../../styles/abstracts/variables" as *;
+@use "sass:color";
+
+.newsletter {
+  padding: 80px 20px;
+  background-color: #f3eee8;
+  text-align: center;
+
+  &__container {
+    max-width: 650px;
+    margin: 0 auto;
+  }
+
+  &__label {
+    display: inline-block;
+    margin-bottom: 15px;
+    color: $color-primary;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+  }
+
+  h2 {
+    margin-bottom: 15px;
+    color: $color-text;
+    font-size: 38px;
+    font-weight: 700;
+  }
+
+  p {
+    margin-bottom: 30px;
+    color: $color-text-light;
+    font-size: 16px;
+    line-height: 1.7;
+  }
+
+  &__form {
+    display: flex;
+    gap: 10px;
+
+    input {
+      flex: 1;
+      min-width: 0;
+      padding: 15px 18px;
+      border: 1px solid #ddd3c9;
+      border-radius: 5px;
+      outline: none;
+      background-color: white;
+      color: $color-text;
+      font-family: inherit;
+      font-size: 14px;
+
+      &:focus {
+        border-color: $color-primary;
+      }
+    }
+
+    button {
+      padding: 15px 25px;
+      border: none;
+      border-radius: 5px;
+      background-color: $color-primary;
+      color: white;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+
+      &:hover {
+        background-color: color.adjust($color-primary, $lightness: -10%);
+      }
+    }
+  }
+
+  &__message {
+    margin-top: 20px;
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 576px) {
+  .newsletter {
+    padding: 60px 20px;
+
+    h2 {
+      font-size: 30px;
+    }
+
+    &__form {
+      flex-direction: column;
+
+      button {
+        width: 100%;
+      }
+    }
+  }
+}

@@ -1,0 +1,303 @@
+@use "../../../styles/abstracts/variables" as *;
+
+.header {
+  background-color: $color-white;
+  height: $header-height;
+  border-bottom: 1px solid $color-border;
+
+  &__container {
+    max-width: $container-width;
+    height: 100%;
+    margin: 0 auto;
+    padding: 0 20px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  // Logo
+  &__logo {
+    font-size: 25px;
+    font-weight: 700;
+    color: $color-primary;
+    letter-spacing: 1px;
+  }
+
+  // Navigation
+  &__nav {
+    display: flex;
+    align-items: center;
+  }
+
+  &__menu {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+
+    // Main menu links
+    a {
+      color: $color-text;
+      font-size: 15px;
+      font-weight: 500;
+      transition: color 0.2s ease;
+
+      &:hover {
+        color: $color-primary;
+      }
+    }
+
+    // Separators between main menu items
+    > li:not(:last-child) {
+      border-right: 1px solid $color-border;
+      padding-right: 30px;
+    }
+  }
+
+  // Dropdown
+  &__menu-item {
+    position: relative;
+
+    &:hover,
+    &:focus-within {
+      .header__dropdown {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+      }
+
+      .header__arrow {
+        transform: rotate(180deg);
+      }
+    }
+  }
+
+  &__arrow {
+    display: inline-block;
+    margin-left: 5px;
+    transition: transform 0.2s ease;
+  }
+
+  &__dropdown {
+    position: absolute;
+    top: 100%;
+    left: 0;
+
+    min-width: 200px;
+    padding: 10px 0;
+
+    background-color: $color-white;
+    border: 1px solid $color-border;
+    border-radius: 6px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px);
+
+    transition:
+      opacity 0.2s ease,
+      transform 0.2s ease,
+      visibility 0.2s ease;
+
+    z-index: 100;
+
+    // Dropdown items
+    li {
+      width: 100%;
+      padding: 0;
+      border: none;
+
+      a {
+        display: block;
+        padding: 10px 20px;
+        font-size: 14px;
+        white-space: nowrap;
+
+        &:hover {
+          background-color: $color-background;
+        }
+      }
+    }
+  }
+
+  // User actions
+  &__actions {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+
+    a {
+      font-size: 23px;
+      color: $color-text;
+      transition: color 0.2s ease;
+
+      &:hover {
+        color: $color-primary;
+      }
+    }
+  }
+}
+.header {
+  &__account {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    button {
+      border: none;
+      background: transparent;
+      color: $color-primary;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 600;
+    }
+  }
+}
+.header {
+  &__avatar {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    object-fit: cover;
+    display: block;
+    border: 1px solid $color-border;
+    transition: transform 0.2s ease;
+
+    &:hover {
+      transform: scale(1.08);
+    }
+  }
+
+  &__icon {
+    text-decoration: none;
+    font-size: 19px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  &__account {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+}
+.header {
+  &__menu-item > a {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  &__arrow {
+    display: inline-block;
+    font-size: 11px;
+    line-height: 1;
+    transition: transform 0.2s ease;
+  }
+
+  &__menu-item:hover &__arrow {
+    transform: rotate(180deg);
+  }
+}
+// Sticky header
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+
+  transition:
+    background-color 0.3s ease,
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
+
+  &--scrolled {
+    background-color: #302722;
+    border-bottom-color: rgba(255, 255, 255, 0.12);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+
+    .header__logo {
+      color: #ffffff;
+    }
+
+    .header__menu a {
+      color: #ffffff;
+
+      &:hover {
+        color: #d9a184;
+      }
+    }
+
+    .header__actions a {
+      color: #ffffff;
+
+      &:hover {
+        color: #d9a184;
+      }
+    }
+
+    .header__account button {
+      color: #e6b092;
+    }
+
+    .header__dropdown {
+      background-color: #302722;
+      border-color: #514139;
+
+      li a {
+        color: #ffffff;
+
+        &:hover {
+          background-color: #493a32;
+        }
+      }
+    }
+  }
+}
+@media (max-width: 768px) {
+  .header {
+    height: auto;
+    position: relative;
+
+    &__container {
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 15px;
+      padding: 15px;
+    }
+
+    &__logo {
+      font-size: 22px;
+    }
+
+    &__nav {
+      width: 100%;
+      justify-content: center;
+    }
+
+    &__menu {
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+
+      > li:not(:last-child) {
+        padding-right: 12px;
+      }
+    }
+
+    &__actions {
+      justify-content: center;
+      gap: 15px;
+    }
+  }
+}

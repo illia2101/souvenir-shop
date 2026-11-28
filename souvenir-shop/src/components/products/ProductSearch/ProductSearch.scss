@@ -1,0 +1,27 @@
+@use "../../../styles/abstracts/variables" as *;
+
+.product-search {
+  width: 100%;
+  max-width: 400px;
+
+  input {
+    width: 100%;
+    padding: 14px 18px;
+    border: 1px solid #ddd3c9;
+    border-radius: 6px;
+    outline: none;
+    background-color: white;
+    color: $color-text;
+    font-family: inherit;
+    font-size: 14px;
+    transition: border-color 0.3s ease;
+
+    &:focus {
+      border-color: $color-primary;
+    }
+
+    &::placeholder {
+      color: #aaa;
+    }
+  }
+}

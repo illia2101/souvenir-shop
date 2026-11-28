@@ -1,0 +1,49 @@
+@use "../../src/styles/abstracts/variables" as *;
+
+.catalog {
+  padding: 70px 0 90px;
+
+  &__container {
+    max-width: $container-width;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+
+  &__header {
+    margin-bottom: 45px;
+    text-align: center;
+
+    span {
+      display: inline-block;
+      margin-bottom: 12px;
+      color: $color-primary;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 2px;
+    }
+
+    h1 {
+      margin-bottom: 15px;
+      color: $color-text;
+      font-size: 40px;
+    }
+
+    p {
+      color: $color-text-light;
+      font-size: 16px;
+      line-height: 1.6;
+    }
+  }
+}
+
+@media (max-width: 576px) {
+  .catalog {
+    padding: 50px 0 60px;
+
+    &__header {
+      h1 {
+        font-size: 30px;
+      }
+    }
+  }
+}

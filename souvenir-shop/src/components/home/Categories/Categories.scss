@@ -1,0 +1,78 @@
+@use "../../../styles/abstracts/variables" as *;
+
+.categories {
+  padding: 80px 0;
+
+  &__container {
+    max-width: $container-width;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+
+  &__header {
+    text-align: center;
+    margin-bottom: 45px;
+
+    span {
+      display: inline-block;
+      margin-bottom: 12px;
+      color: $color-primary;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    h2 {
+      margin-bottom: 15px;
+      color: $color-text;
+      font-size: 36px;
+      font-weight: 700;
+    }
+
+    p {
+      color: $color-text-light;
+      font-size: 16px;
+      line-height: 1.6;
+    }
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+  }
+}
+
+// Адаптація для планшетів
+@media (max-width: 992px) {
+  .categories {
+    &__grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+  }
+}
+
+@media (max-width: 576px) {
+  .categories {
+    padding: 55px 0;
+
+    &__header {
+      margin-bottom: 30px;
+
+      h2 {
+        font-size: 28px;
+      }
+
+      p {
+        font-size: 14px;
+      }
+    }
+
+    &__grid {
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+  }
+}

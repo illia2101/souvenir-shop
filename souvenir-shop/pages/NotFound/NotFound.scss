@@ -1,0 +1,50 @@
+@use "../../src/styles/abstracts/variables" as *;
+
+.not-found {
+  min-height: 65vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 20px;
+  text-align: center;
+
+  &__content {
+    max-width: 550px;
+  }
+
+  &__code {
+    display: block;
+    font-size: clamp(90px, 18vw, 160px);
+    font-weight: 800;
+    line-height: 1;
+    color: $color-primary;
+    margin-bottom: 20px;
+  }
+
+  h1 {
+    font-size: 32px;
+    margin-bottom: 15px;
+    color: $color-text;
+  }
+
+  p {
+    color: $color-text-light;
+    line-height: 1.6;
+    margin-bottom: 30px;
+  }
+
+  &__button {
+    display: inline-block;
+    padding: 14px 28px;
+    background: $color-primary;
+    color: white;
+    text-decoration: none;
+    border-radius: 6px;
+    font-weight: 600;
+    transition: opacity 0.2s;
+
+    &:hover {
+      opacity: 0.85;
+    }
+  }
+}
